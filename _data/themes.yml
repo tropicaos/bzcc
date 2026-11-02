@@ -67,7 +67,7 @@ colores:
   blotico_color: ""
   image: "assets/img/blog/colores/claquete_colores_filmes_joao_faissal.jpg"
 
-temas&condicoes:
+"temas&condicoes":
   primary: "#d2cf2a"
   active: "#d2cf2a"
   extra_active: "#000"
@@ -84,7 +84,7 @@ temas&condicoes:
 alice:
   primary: "#4A3724"
   active: "#b0191a"
-  extra_active: "#4A372"
+  extra_active: "#4A3724"
   text: "#b0191a"
   background: "#e8ba98"
   border: "#b0191a"

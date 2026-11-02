@@ -6,11 +6,11 @@
 <!-- Contacts Info -->
 <div class="section contacts">
 	<div class="content">
-		{{ if content.title != '' }}
+		{% if content.title != '' %}
 		<div class="title">
 			<div class="title_inner">{{ content.title }}</div>
 		</div>
-		{{ endif }}
+		{% endif %}
 
 		<div class="contact_form">
 			<form id="cform" action="https://formsubmit.io/send/{{ site.formsubmit_email }}" method="POST">

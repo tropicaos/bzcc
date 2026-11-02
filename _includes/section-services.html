@@ -3,11 +3,11 @@
 <!-- Service 
 <div class="section service">
 	<div class="content">
-		{{ if content.title != '' }}
+		{% if content.title != '' %}
 		<div class="title">
 			<div class="title_inner">{{ content.title }}</div>
 		</div>
-		{{ endif }}
+		{% endif %}
 		<div class="service-items">
 			{% for item in content.items %}
 			<div class="service-item">

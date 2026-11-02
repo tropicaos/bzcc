@@ -3,17 +3,17 @@
 <!-- Clients -->
 <div class="section clients">
 	<div class="content">
-		{{ if content.title != '' }}
+		{% if content.title != '' %}
 		<div class="title">
 			<div class="title_inner">{{ content.title }}</div>
 		</div>
-		{{ endif }}
+		{% endif %}
 		<div class="box-items">
 			{% for item in content.items %}
 			<div class="box-item">
 				<div class="image">
 					<a target="_blank" href="{{ item.url }}">
-						<img src="{{ item.image | relative_url }}" alt="" />
+						<img src="{{ item.image | relative_url }}" alt="{{ item.name | default: 'Cliente' }}" loading="lazy" decoding="async" />
 						<span class="info">
 							<span class="centrize full-width">
 								<span class="vertical-center">

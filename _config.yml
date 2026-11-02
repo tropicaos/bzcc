@@ -22,13 +22,9 @@ formsubmit_email: "bezerramoscc@gmail.com" # sign up on https://formsubmit.io/ a
 
 # collections
 collections:
-  - work
-  - video
-  - writing
-  - game
-  - audio
-  - gallery
-  - content
+  works:
+    output: true
+    permalink: /portfolio/:name/
 
 # archives
 jekyll-archives:
@@ -44,7 +40,6 @@ jekyll-archives:
 
 # Build settings
 plugins:
-  - jekyll
   - jekyll-archives
   - jekyll-paginate
   - jekyll-feed
@@ -54,6 +49,9 @@ plugins:
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to
 # the internal "default list".
+#
+# Excluded items can be processed by explicitly listing the directories or
+# their entries' file path in the `include:` list.
 #
 # Excluded items can be processed by explicitly listing the directories or
 # their entries' file path in the `include:` list.
@@ -71,8 +69,3 @@ sass:
   style: compressed
 
 markdown:  kramdown
-
-collections:
-  works:
-    output: true
-    permalink: /portfolio/:name/

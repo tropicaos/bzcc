@@ -3,17 +3,17 @@
 <!-- About -->
 <div class="section about">
 	<div class="content">
-		{{ if content.title != '' }}
+		{% if content.title != '' %}
 		<div class="title">
 			<div class="title_inner">{{ content.title }}</div>
 		</div>
-		{{ endif }}
+		{% endif %}
 
-		{{ if content.image != '' }}
+		{% if content.image != '' %}
 		<div class="image">
-			<img src="{{ content.image | relative_url }}" alt="" />
+			<img src="{{ content.image | relative_url }}" alt="{{ content.title | default: 'Foto de perfil' }}" loading="lazy" decoding="async" />
 		</div>
-		{{ endif }}
+		{% endif %}
 		
 		<div class="desc">
 			{{ content.text }}

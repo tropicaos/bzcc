@@ -1,13 +1,7 @@
 $(function () {
 	'use strict';
 
-	window.onpageshow = function(event) {
-		if (event.persisted) {
-			setTimeout(() => {
-				window.location.reload();
-			}, 100);
-		}
-	};
+	// BFCache habilitado: preserva cache de volta/avanço do navegador
 
 	/* Set full height in blocks */
 	var width = $(window).width();
@@ -409,25 +403,21 @@ $(function () {
 	  
 });
 
-	/*Fade-out animation between load pages*/
-	$('header .top-menu, .typed-bread').on('click', 'a', function(){
+	/* Smooth scroll para seções de âncora; links comuns navegam imediatamente */
+	$('header .top-menu, .typed-bread').on('click', 'a', function(e){
 		var link = $(this).attr('href');
-		if(link.indexOf('#section-') == 0){
+		if(link && link.indexOf('#section-') == 0){
+			e.preventDefault();
 			if(!$('body').hasClass('home')){
-				location.href = '/'+link;
+				location.href = '/' + link;
+				return;
 			}
 
 			$('body, html').animate({scrollTop: $(link).offset().top - 110}, 400);
 			if($('header').hasClass('active')){
 				$('.menu-btn').trigger('click');
 			}
-		} else {
-			$('body').removeClass('loaded');
-			setTimeout(function() {
-				location.href = "" + link;
-			}, 500);
 		}
-		return false;
 	});
 
 	document.addEventListener('DOMContentLoaded', () => {
