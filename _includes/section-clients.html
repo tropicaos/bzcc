@@ -13,7 +13,10 @@
 			<div class="box-item">
 				<div class="image">
 					<a target="_blank" href="{{ item.url }}">
-						<img src="{{ item.image | relative_url }}" alt="{{ item.name | default: 'Cliente' }}" loading="lazy" decoding="async" />
+						<picture>
+							<source srcset="{{ item.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | relative_url }}" type="image/webp">
+							<img src="{{ item.image | relative_url }}" alt="{{ item.name | default: 'Cliente' }}" width="340" height="280" />
+						</picture>
 						<span class="info">
 							<span class="centrize full-width">
 								<span class="vertical-center">

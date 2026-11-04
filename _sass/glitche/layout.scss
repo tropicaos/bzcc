@@ -1,4 +1,4 @@
-﻿/* TABLE OF CONTENTS
+/* TABLE OF CONTENTS
 	1. Header
 	2. Section
 	3. Started
@@ -80,7 +80,9 @@ header {
 				opacity: 0;
 			}
 			&:after {
-				bottom: 9px!important;
+				bottom: auto !important;
+				top: 50% !important;
+				margin-top: -1px;
 				@include transform(rotate(-45deg));
 			}
 			span {
@@ -89,20 +91,10 @@ header {
 		}
 		.head-top {
 			.top-menu {
-				position: fixed;
-				top: 100px;
-				left: 50%;
-				margin-left: -100px;
-				width: 200px;
-				height: auto;
-				text-align: center;
-				opacity: 1!important;
-				visibility: visible!important;
-				ul {
-					li {
-						display: block;
-						margin: 30px 0;
-					}
+				@media (max-width: 840px) {
+					opacity: 1 !important;
+					visibility: visible !important;
+					pointer-events: auto;
 				}
 			}
 		}
@@ -110,32 +102,46 @@ header {
 	@media (max-width: 840px) {
 		top: 15px;
 	}
+	@media (max-width: 768px) {
+		top: 0;
+	}
 	.head-top {
 		padding: 30px 65px 15px 65px;
+		@media (max-width: 840px) {
+			padding: 20px 30px;
+		}
+		@media (max-width: 768px) {
+			padding: 12px 20px;
+		}
 		.menu-btn {
 			position: relative;
 			margin: 0 auto;
-			width: 26px;
-			height: 20px;
+			width: 44px;
+			height: 44px;
+			padding: 12px 9px;
+			box-sizing: border-box;
+			display: none;
+			cursor: pointer;
+			z-index: 106;
 			&:before, &:after {
 				content: '';
 				position: absolute;
-				top: 0;
-				left: 0;
-				width: 100%;
+				top: 13px;
+				left: 9px;
+				width: 26px;
 				height: 2px;
 				background: var(--text-color);
 				@include transition(all 0.3s ease 0s);
 			}
 			&:after {
 				top: auto;
-				bottom: 0;
+				bottom: 13px;
 			}
 			span {
 				position: absolute;
 				top: 50%;
-				left: 0;
-				width: 100%;
+				left: 9px;
+				width: 26px;
 				height: 2px;
 				background: var(--text-color);
 				margin-top: -1px;
@@ -147,27 +153,64 @@ header {
 				}
 			}
 			@media (max-width: 840px) {
-				display: block;
+				display: inline-block;
+				vertical-align: middle;
 			}
 		}
 		.top-menu {
 			@media (max-width: 840px) {
+				position: fixed;
+				inset: 0;
+				width: 100%;
+				height: 100vh;
+				height: 100dvh;
+				background: rgba(0, 0, 0, 0.96);
+				backdrop-filter: blur(16px);
+				-webkit-backdrop-filter: blur(16px);
+				z-index: 105;
+				overflow-y: auto;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
 				opacity: 0;
 				visibility: hidden;
-				height: 0px;
-				@include transition(opacity 0.3s ease 0.5s);
+				pointer-events: none;
+				@include transition(all 0.3s ease 0s);
 			}
 			ul {
+				@media (max-width: 840px) {
+					width: 100%;
+					max-width: 320px;
+					padding: 60px 20px;
+					text-align: center;
+					box-sizing: border-box;
+				}
 				li {
 					margin-left: 50px;
 					display: inline-block;
 					vertical-align: top;
 					@include transition(color 0.3s ease 0s);
+					@media (max-width: 840px) {
+						margin: 12px 0;
+						display: block;
+					}
 					a {
 						display: block;
 						margin-top: 12px;
+						@media (max-width: 840px) {
+							margin-top: 0;
+							font-size: 18px;
+							padding: 12px 20px;
+							letter-spacing: 2px;
+							display: inline-block;
+						}
 						&.btn {
 							margin-top: 0;
+							@media (max-width: 840px) {
+								padding: 12px 30px;
+								margin-top: 10px;
+							}
 						}
 					}
 					&.active {
@@ -197,8 +240,11 @@ header {
 	@media (max-width: 960px) {
 		padding: 0 40px 120px 40px;
 	}
+	@media (max-width: 768px) {
+		padding: 0 20px 90px 20px;
+	}
 	@media (max-width: 480px) {
-		padding: 0 20px 120px 20px;
+		padding: 0 15px 80px 15px;
 	}
 	.content {
 		position: relative;
@@ -224,13 +270,22 @@ header {
 		}
 	}
 }
+
 /* 3. Started */
 .section.started {
 	text-align: center;
 	padding: 0;
 	margin: 0;
 	position: relative;
-	height: 100vh;
+	height: calc(100vh - 60px);
+	height: calc(100dvh - 60px);
+	min-height: 480px;
+
+	@media (max-width: 768px) {
+		height: 100vh;
+		height: 100dvh;
+		min-height: auto;
+	}
 
 	.started-content {
 		display: inline-block;
@@ -287,12 +342,21 @@ header {
 		color: var(--border-color);
 		text-align: center;
 		position: absolute;
-		width: 20px;
-		height: 40px;
+		width: 44px;
+		height: 44px;
 		left: 50%;
 		bottom: 120px;
-		margin-left: -10px;
+		margin-left: -22px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		z-index: 101;
+		cursor: pointer;
+
+		@media (max-width: 768px) {
+			bottom: 40px;
+		}
+
 		.ion {
 			position: relative;
 			top: 0px;
@@ -314,10 +378,15 @@ header {
 	}
 	.image {
 		float: left;
-		img {
+		picture, img {
 			width: 100px;
 			height: 100px;
+			display: block;
 			@include border-radius(100px);
+		}
+		picture img {
+			width: 100%;
+			height: 100%;
 		}
 		@media (max-width: 600px) {
 			img {
@@ -592,6 +661,7 @@ header {
 		margin-left: 0;
 	}
 	.box-item {
+		float: left;
 		width: 30.33333%;
 		margin: 0 0 3% 3%;
 		position: relative;
@@ -692,6 +762,40 @@ header {
 	text-transform: uppercase;
 	letter-spacing: $extra-letter-spacing;
 	@include box-shadow(inset 0 -6px 0px var(--border-color));
+}
+
+/* Aspect Ratios para Isotope & Image Sizing */
+.box-item .image picture,
+.box-item .image img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.box-item .image picture img {
+	width: 100%;
+	height: 100%;
+}
+
+.section.works .box-item .image a,
+.section.works .box-item .image picture,
+.section.works .box-item .image img {
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+}
+
+.section.clients .box-item .image a,
+.section.clients .box-item .image picture,
+.section.clients .box-item .image img {
+	aspect-ratio: 340 / 280;
+	object-fit: contain;
+}
+
+.section.blog .box-item .image a,
+.section.blog .box-item .image picture,
+.section.blog .box-item .image img {
+	aspect-ratio: 53 / 45;
+	object-fit: cover;
 }
 
 /* 10. Contacts */
@@ -1024,15 +1128,23 @@ footer {
 	@include transition(all 0.6s ease 0s);
 	@media (max-width: 840px) {
 		bottom: 15px;
+		padding: 15px 30px;
+	}
+	@media (max-width: 768px) {
+		bottom: 0;
+		padding: 12px 20px;
 	}
 	.soc {
 		float: right;
 		a {
-			display: inline-block;
-			vertical-align: middle;
-			margin-left: 12px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 44px;
+			min-height: 44px;
+			margin-left: 4px;
 			.ion {
-				font-size: 17px;
+				font-size: 18px;
 				color: var(--text-color);
 				@include transition(all 0.3s ease 0s);
 			}
@@ -1046,13 +1158,13 @@ footer {
 			float: none;
 			text-align: center;
 			a {
-				margin: 0 6px;
+				margin: 0 4px;
 			}
 		}
 	}
 	.copy {
 		float: left;
-		padding-top: 2px;
+		padding-top: 12px;
 		font-size: $extra-small-size;
 		color: var(--text-color);
 		@media (max-width: 840px) {
@@ -1062,6 +1174,44 @@ footer {
 }
 
 /* 13. Popups */
+
+.popup-video-wrapper {
+	position: relative;
+	width: 100%;
+	max-width: 1280px; 
+	aspect-ratio: 16 / 9;
+	margin: 0 auto;
+	background-color: #000;
+
+	iframe {
+		width: 100%;
+		height: 100%;
+		border: none;
+		background-color: #000;
+	}
+}
+
+.popup-box.video-popup {
+	width: 950px;
+
+	@media (max-width: 1024px) {
+		width: 90vw;
+	}
+
+	.popup-video-wrapper {
+		aspect-ratio: 16 / 9;
+		width: 100%;
+		background-color: #000;
+
+		iframe {
+			width: 100%;
+			height: 100%;
+			border: none;
+			background-color: #000;
+		}
+	}
+}
+
 .popup-box {
 	margin: 30px auto;
 	width: 520px;

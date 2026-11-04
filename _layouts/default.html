@@ -14,7 +14,7 @@
     <script defer src="https://kit.fontawesome.com/2ff65f2e42.js" crossorigin="anonymous"></script>
 
     {% unless page.layout == 'post' %}
-    <link rel="preload" as="image" href="/assets/images/background.jpg">
+    <link rel="preload" as="image" href="{{ '/assets/images/background.webp' | relative_url }}" type="image/webp">
     {% endunless %}
 
     {% if theme.blotico_font and theme.blotico_font contains 'Poppins' %}

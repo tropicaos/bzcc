@@ -1,11 +1,11 @@
 
 default:
-  primary: "#c7009c"
-  active: "#c7009c"
+  primary: "#de1b9e"
+  active: "#de1b9e"
   extra_active: "#F473D8"
   text: "#ffffff"
   background: "#000000"
-  border: "#c7009c"
+  border: "#de1b9e"
   cabepe_color: "#000000"
   cabepe_opacity: "1"
   cabepe_shadow: false

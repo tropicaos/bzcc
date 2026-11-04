@@ -38,18 +38,28 @@ layout: default
 		</div>
 
 		{% assign order = site.data.settings.portfolio.order | default: "" %}
+		{% assign work_counter = 0 %}
 		<div class="box-items portfolio-items">	
 			{% for filename in order %}
 				{% comment %} Busca o work pelo nome do arquivo {% endcomment %}
 				{% assign work = site.works | where_exp: "item", "item.path contains filename" | first %}
 			
 				{% if work and work.published != false %}
+					{% assign work_counter = work_counter | plus: 1 %}
+					{% if work_counter <= 6 %}
+						{% assign img_loading = 'loading="eager"' %}
+					{% else %}
+						{% assign img_loading = 'loading="lazy" decoding="async"' %}
+					{% endif %}
 					<!-- Tipo Image -->
 					{% if work.type == 'image' or work.type == blank %}
 					<div class="box-item {{ work.category_slug }}">
 						<div class="image">
 							<a href="{{ work.image | relative_url }}" class="has-popup-image">
-								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" loading="lazy" decoding="async" />
+								<picture>
+								<source srcset="{{ work.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | replace: '.jpeg', '.webp' | relative_url }}" type="image/webp">
+								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" {{ img_loading }} width="680" height="680" />
+							</picture>
 								<span class="info">
 									<span class="centrize full-width">
 										<span class="vertical-center">
@@ -71,7 +81,10 @@ layout: default
 					<div class="box-item {{ work.category_slug }}">
 						<div class="image">
 							<a href="#gallery-{{ work.id | replace: '/', '-' }}" class="has-popup-gallery">
-								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" loading="lazy" decoding="async" />
+								<picture>
+								<source srcset="{{ work.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | replace: '.jpeg', '.webp' | relative_url }}" type="image/webp">
+								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" {{ img_loading }} width="680" height="680" />
+							</picture>
 								<span class="info">
 									<span class="centrize full-width">
 										<span class="vertical-center">
@@ -99,7 +112,10 @@ layout: default
 					<div class="box-item {{ work.category_slug }}">
 						<div class="image">
 							<a href="#video-{{ work.id | replace: '/', '-' }}" class="has-popup-media">
-								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" loading="lazy" decoding="async" />
+								<picture>
+								<source srcset="{{ work.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | replace: '.jpeg', '.webp' | relative_url }}" type="image/webp">
+								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" {{ img_loading }} width="680" height="680" />
+							</picture>
 								<span class="info">
 									<span class="centrize full-width">
 										<span class="vertical-center">
@@ -133,7 +149,10 @@ layout: default
 					<div class="box-item {{ work.category_slug }}">
 						<div class="image">
 							<a href="{{ work.link }}" class="has-popup-link" target="_blank">
-								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" loading="lazy" decoding="async" />
+								<picture>
+								<source srcset="{{ work.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | replace: '.jpeg', '.webp' | relative_url }}" type="image/webp">
+								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" {{ img_loading }} width="680" height="680" />
+							</picture>
 								<span class="info">
 									<span class="centrize full-width">
 										<span class="vertical-center">
@@ -155,7 +174,10 @@ layout: default
 					<div class="box-item {{ work.category_slug }}">
 						<div class="image">
 							<a href="#music-{{ work.id | replace: '/', '-' }}" class="has-popup-music">
-								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" loading="lazy" decoding="async" />
+								<picture>
+								<source srcset="{{ work.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | replace: '.jpeg', '.webp' | relative_url }}" type="image/webp">
+								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" {{ img_loading }} width="680" height="680" />
+							</picture>
 								<span class="info">
 									<span class="centrize full-width">
 										<span class="vertical-center">
@@ -221,7 +243,10 @@ layout: default
 					<div class="box-item {{ work.category_slug }}">
 						<div class="image">
 							<a href="#popup-{{ work.id | replace: '/', '-' }}" class="has-popup-media">
-								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" loading="lazy" decoding="async" />
+								<picture>
+								<source srcset="{{ work.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | replace: '.jpeg', '.webp' | relative_url }}" type="image/webp">
+								<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" {{ img_loading }} width="680" height="680" />
+							</picture>
 								<span class="info">
 									<span class="centrize full-width">
 										<span class="vertical-center">
@@ -246,7 +271,10 @@ layout: default
 						<div id="popup-{{ work.id | replace: '/', '-' }}" class="popup-box mfp-fade mfp-hide">
 							<div class="content">
 								<div class="image">
-									<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" loading="lazy" decoding="async" />
+									<picture>
+										<source srcset="{{ work.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | replace: '.jpeg', '.webp' | relative_url }}" type="image/webp">
+										<img src="{{ work.image | relative_url }}" alt="{{ work.title }}" loading="lazy" decoding="async" />
+									</picture>
 								</div>
 								<div class="desc">
 									<div class="category">{{ work.category }}</div>
@@ -282,45 +310,4 @@ layout: default
 	});
   </script>
 
-<style>
-.mfp-bg {
-	background: rgba(0, 0, 0, 0.8);
-  }
-  
-  .popup-video-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 1280px; 
-  aspect-ratio: 16 / 9;
-  margin: 0 auto;
-  background-color: #000;
-}
 
-.popup-video-wrapper iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  background-color: #000;
-}
-
-.popup-box.video-popup {
-	width: 950px;
-
-	@media (max-width: 1024px) {
-		width: 90vw;
-	}
-
-	.popup-video-wrapper {
-		aspect-ratio: 16 / 9;
-		width: 100%;
-		background-color: #000;
-
-		iframe {
-			width: 100%;
-			height: 100%;
-			border: none;
-			background-color: #000;
-		}
-	}
-}
-</style>

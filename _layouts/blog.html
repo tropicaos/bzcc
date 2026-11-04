@@ -32,7 +32,14 @@ layout: default
 				<div class="image">
 					<a href="{{ post.url }}">
 						{% if post.image != nil %}
-						<img src="{{ post.image | relative_url }}" alt="{{ post.title }}" />
+							<picture>
+								<source srcset="{{ post.image | replace: '.jpg', '.webp' | replace: '.png', '.webp' | replace: '.jpeg', '.webp' | relative_url }}" type="image/webp">
+								{% if forloop.index <= 6 %}
+								<img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="eager" width="600" height="500" />
+								{% else %}
+								<img src="{{ post.image | relative_url }}" alt="{{ post.title }}" loading="lazy" decoding="async" width="600" height="500" />
+								{% endif %}
+							</picture>
 						{% endif %}
 						<span class="info">
 							<span class="centrize full-width">

@@ -117,20 +117,43 @@ layout: default
 				<div class="title_inner">{{ ui_text.comments }}</div>
 			</div>
 			<div class="comments">
+				<div id="disqus-placeholder" style="text-align: center; margin: 30px 0;">
+					<button type="button" id="load-disqus-btn" class="btn lnk" style="cursor: pointer; padding: 12px 24px; font-size: 14px; background: transparent; border: 1px solid var(--border-color); color: var(--text-color);">Carregar Comentários</button>
+				</div>
 				<div id="disqus_thread"></div>
 							
 				{% if site.disqus_shortname %}
 				  <script>
-				    var disqus_config = function () {
-				      this.page.url = "{{ page.url | absolute_url }}";  /* Replace PAGE_URL with your page's canonical URL variable */
-				      this.page.identifier = "{{ page.id }}"; /* Replace PAGE_IDENTIFIER with your page's unique identifier variable */
-				    };
-				    (function() { /* DON'T EDIT BELOW THIS LINE */
+				    var disqus_loaded = false;
+				    function loadDisqus() {
+				      if (disqus_loaded) return;
+				      disqus_loaded = true;
+				      var placeholder = document.getElementById('disqus-placeholder');
+				      if (placeholder) placeholder.style.display = 'none';
+
+				      window.disqus_config = function () {
+				        this.page.url = "{{ page.url | absolute_url }}";
+				        this.page.identifier = "{{ page.id }}";
+				      };
 				      var d = document, s = d.createElement('script');
 				      s.src = 'https://{{ site.disqus_shortname }}.disqus.com/embed.js';
 				      s.setAttribute('data-timestamp', +new Date());
 				      (d.head || d.body).appendChild(s);
-				    })();
+				    }
+
+				    var disqusThread = document.getElementById('disqus_thread');
+				    var loadBtn = document.getElementById('load-disqus-btn');
+				    if (loadBtn) loadBtn.addEventListener('click', loadDisqus);
+
+				    if ('IntersectionObserver' in window && disqusThread) {
+				      var disqusObserver = new IntersectionObserver(function(entries) {
+				        if (entries[0].isIntersecting) {
+				          loadDisqus();
+				          disqusObserver.disconnect();
+				        }
+				      }, { rootMargin: '300px 0px' });
+				      disqusObserver.observe(disqusThread);
+				    }
 				  </script>
 				<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
 				{% endif %}
