@@ -1,0 +1,98 @@
+media:
+  input: assets/images/uploads
+  output: /assets/images/uploads
+
+content:
+  - name: posts
+    label: Blog (Posts)
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, category, date, published]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: layout
+        label: Layout
+        type: string
+        hidden: true
+        default: post
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        options:
+          format: yyyy-MM-dd'T'HH:mm:ss.SSS'Z'
+      - name: category
+        label: Categoria
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+      - name: image
+        label: Imagem de Capa
+        type: image
+      - name: permalink
+        label: Permalink
+        type: string
+      - name: published
+        label: Publicado
+        type: boolean
+        default: true
+      - name: body
+        label: Conteúdo
+        type: rich-text
+
+  - name: works
+    label: Portfólio (Works)
+    type: collection
+    path: _works
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, type]
+      primary: title
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: category
+        label: Categoria
+        type: string
+        default: Trampos
+      - name: category_slug
+        label: Slug da Categoria
+        type: string
+        default: f-work
+      - name: type
+        label: Tipo
+        type: select
+        default: content
+        options:
+          values: [content, image, video, music, gallery]
+      - name: image
+        label: Imagem de Capa
+        type: image
+      - name: button_url
+        label: URL do Botão
+        type: string
+      - name: body
+        label: Conteúdo
+        type: rich-text
+
+  - name: content_data
+    label: Dados do Site (content.yml)
+    type: file
+    path: _data/content.yml
+
+  - name: themes_data
+    label: Multitemas (themes.yml)
+    type: file
+    path: _data/themes.yml
