@@ -1,15 +1,13 @@
 ---
 layout: post
-image: 'assets/images/uploads/madrugadacapa.jpg'
 title: A Madrugada não é para Noobs
-date: 2016-10-18T12:18:09.446Z
+date: 2016-10-18T00:00:00.000Z
 category: Texto
 tags: Conto Suspense Argumento
-permalink: /amadrugadanaoeparanoobs
-theme: madrugada
+image: /assets/images/uploads/madrugadacapa.jpg
+permalink: /madrugada
 published: true
 ---
-
 ![](assets/images/uploads/madrugadanoobs01.jpg)
 
 
